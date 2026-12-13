@@ -281,10 +281,9 @@ services:
     runtime: docker
     repo: https://github.com/Tagavalentin/Patrimoine
     branch: main
-    dockerfilePath: Dockerfile
-    dockerContext: .
+    dockerfilePath: frontend/Dockerfile
+    dockerContext: frontend
     healthCheckPath: /up
-    dockerCommand: 'php artisan package:discover && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}'
     envVars:
       - key: APP_NAME
         value: "Gestion du Patrimoine"
@@ -292,6 +291,8 @@ services:
         value: production
       - key: APP_DEBUG
         value: "false"
+      - key: APP_URL
+        sync: false
       - key: APP_KEY
         value: "base64:4ByED6yFD/dDlqlPsYMIVVhUdK/09Z7+0ahK4uzX8/o="
       - key: DB_CONNECTION
